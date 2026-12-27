@@ -1,0 +1,29 @@
+[package]
+name = "toro-core-v2"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Compact immutable ToroSOL v2 core program: native T22 PDA transfer-fee authorities, real-time AutoTwap slot ratchet/decay, PR #1508 SlotReferenceFee, 0% default deposit fee, atomic burn/POL conservation split, direct Sanctum StakePool mint/redeem, and optional PR #694 vault wrapper."
+
+[lib]
+crate-type = ["cdylib", "lib"]
+name = "toro_core_v2"
+
+[features]
+default = ["no-log-ix-name", "vault-wrap"]
+vault-wrap = []
+no-entrypoint = []
+cpi = ["no-entrypoint"]
+no-idl = []
+no-log-ix-name = []
+idl-build = ["anchor-lang/idl-build", "toro-common/idl-build"]
+
+[dependencies]
+anchor-lang.workspace = true
+toro-common.workspace = true
+pinocchio.workspace = true
+bytemuck.workspace = true
+solana-program-error.workspace = true
+
+[lints.rust.unexpected_cfgs]
+level = "allow"

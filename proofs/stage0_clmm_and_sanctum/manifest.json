@@ -1,0 +1,83 @@
+{
+  "schema": "torosol-v2-leanclient-bundle-manifest/v1",
+  "note": "Local metadata only. Excluded from statement.tar.gz because leanclient.app accepts only Bounty*.lean, program.so, README.md, bounty.json.",
+  "bundle": "stage0_clmm_and_sanctum",
+  "stage": "0",
+  "title": "ToroSOL v2 CLMM Concentration, Deadzone Safety, and Sanctum / Red-Team Bounds",
+  "proof_kind": "model_proof_only",
+  "cost_sol": 0,
+  "signatures_required": 2,
+  "env": "lean-4.36.0-kit-0.2.0",
+  "env_hash": "2b3627611d0984189b16cce3d4f8d73b5dab4292b07a54ca729686cb32330c85",
+  "checker_key": "9k2DGopvP37JuN5BEhZgzR6j19QH2xPW8ENJi1LPLiRC",
+  "receipt_key": "7AQD1iiPw8JeoWAkqhmDWcbfoSUHcHKuqByfYVVjw1pu",
+  "lean_version": "Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+  "bounty_json": {
+    "version": 1,
+    "env": "lean-4.36.0-kit-0.2.0",
+    "cluster": "mainnet-beta",
+    "program": "54LiNvF98vqGxZvwsMtLiHrioJa779hWidbfWUBYaGNC",
+    "verify": {
+      "repo": "https://github.com/staccDOTsol/torosol",
+      "commit": "5d3427b5b04d4ba6481acc3fb158bb1d4b20c54b"
+    },
+    "campaign": null
+  },
+  "theorem_counts": {
+    "unique_total": 24,
+    "domain_in_target": 24,
+    "helper_lemmas": 0
+  },
+  "source_note": "staccDOTsol/torosol 5d3427b5 formal/ToroFormal/{ClmmAndDeadzone,SanctumAndRedTeam}.lean",
+  "statement_files": [
+    "Bounty.lean",
+    "Bounty/Model.lean",
+    "Bounty/Sanity.lean",
+    "README.md",
+    "bounty.json",
+    "program.so"
+  ],
+  "solution_files": [
+    "Solution.lean",
+    "Solution/ClmmAndDeadzone.lean",
+    "Solution/RatHelpers.lean",
+    "Solution/SanctumAndRedTeam.lean"
+  ],
+  "statement_hash": "595bfd3d331ee75f5da338755861e218ad35492f7123998a2b76f34b0e17db07",
+  "statement_manifest_sha256_lines": "221ec918bc456ec9bf99a781efddc8668506004574ec9bf6276739850f998d7a  Bounty.lean\n96c122e8cb2d6ebb339f9e176f93826b5123e50722ebd5bb9c05280d0d076565  Bounty/Model.lean\n35c0a6cd2bf51535087876fb8bf9c0900849d4cf1d80e596e3b2cfd0ae234c6b  Bounty/Sanity.lean\n446ef1b81da71b4f557b203e9d38bd40b19cee71a5fa457af6e713811c0381ce  README.md\n24847909bc81e605ed23916a91b7f15484df3b88c91ea918cac27422e8c3b2c9  bounty.json\n9292607c62b39a2fc07fbe75d837bf4b68f1f9a4a799bec519b7ed114de10e2b  program.so\n",
+  "statement_archive_sha256": "e50e1386f7e4c3d57a7f14366212e0dff5bbf1f7ff2f60efbfd48aa5e4ca6f98",
+  "statement_archive_bytes": 64314,
+  "statement_unpacked_bytes": 250578,
+  "solution_archive_sha256": "2ac5a4b1ee886f61102a0d346b7256a8c9b389ab985bdfbabc5b2610ebd0e97f",
+  "solution_archive_bytes": 7644,
+  "solution_unpacked_bytes": 34055,
+  "sign_message_1_utf8": "Lean Proof Market (mainnet-beta)\nI am uploading this statement package for the checker's preflight.\nstatement: 595bfd3d331ee75f5da338755861e218ad35492f7123998a2b76f34b0e17db07\n",
+  "sign_message_2_utf8_template": "Lean Proofs (mainnet-beta)\nPublish this proof for free. No transaction or reward.\nprogram: 54LiNvF98vqGxZvwsMtLiHrioJa779hWidbfWUBYaGNC\nstatement: 595bfd3d331ee75f5da338755861e218ad35492f7123998a2b76f34b0e17db07\narchive: 2ac5a4b1ee886f61102a0d346b7256a8c9b389ab985bdfbabc5b2610ebd0e97f\n",
+  "proof_id_formula": "sha256(sign_message_2_utf8 + prover_base58)",
+  "replay_status": "ok",
+  "warning_as_error": true,
+  "forbidden_hits": 0,
+  "axioms": {
+    "Solution.target": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bounty.Sanity.satisfiable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bounty.Sanity.discriminates": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "print_axioms_output": "'Solution.target' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Bounty.Sanity.satisfiable' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Bounty.Sanity.discriminates' depends on axioms: [propext, Classical.choice, Quot.sound]",
+  "omissions": [
+    "Model proof only: does not prove Rust source or sBPF bytecode equivalence.",
+    "Does not model live Orca tick-array rounding or StakePool stake-account exit depth.",
+    "Local Solution/RatHelpers.lean copy is excluded from unique theorem total (counted in stage0_fee_math_and_nav)."
+  ]
+}

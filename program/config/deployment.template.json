@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "stage": "stage-0-unsigned-template",
+  "broadcast_allowed": false,
+  "cluster": "mainnet-beta",
+  "program_name": "toro_core_v2",
+  "program_id": "54LiNvF98vqGxZvwsMtLiHrioJa779hWidbfWUBYaGNC",
+  "program_id_is_placeholder": false,
+  "deploy_wallet": "REPLACE_WITH_DEDICATED_FUNDED_DEPLOY_WALLET_PUBKEY",
+  "target_upgrade_authority": null,
+  "expected_elf_bytes": 239568,
+  "expected_programdata_sha256": "9292607c62b39a2fc07fbe75d837bf4b68f1f9a4a799bec519b7ed114de10e2b",
+  "estimated_rent_lamports": 617755375,
+  "estimated_rent_sol": 0.617755375,
+  "rent_formula": "(36 + 128) * 2575 + (elf_bytes + 45 + 128) * 2575 (live mainnet 2026-12-27 rate)",
+  "init_config_params": {
+    "protocol_fee_bps": 1000,
+    "crank_tip_bps": 50,
+    "burn_share_bps": 6000,
+    "add_liq_share_bps": 4000,
+    "creator_harvest_bps": 0,
+    "default_deposit_fee_bps": 0,
+    "default_launch_fee_lamports": 0,
+    "aggro_preset": 2,
+    "fee_lever_mode": "AutoTwap",
+    "discretionary_eoa_override": false
+  },
+  "stake_pool_invariants": {
+    "sol_withdraw_authority": null,
+    "sol_deposit_authority": null,
+    "sol_deposit_fee_bps": 0,
+    "stake_deposit_fee_bps": 0,
+    "mint_freeze_authority": null,
+    "transfer_fee_config_authority": "LaunchedLst PDA (or None)",
+    "withdraw_withheld_authority": "LaunchedLst PDA",
+    "hard_t22_fee_ceiling_bps": 500,
+    "max_protocol_t22_fee_bps": 1000,
+    "pinned_stake_pool_programs": [
+      "SPoo1Ku8WFXoNDMHPsrGSTSG1Y47rzgn41SLUNakuHy",
+      "SP12tWFxD9oJsVWNavTTBZvMbA6gkAmxtVgxdqvyvhY",
+      "SPMBzsVUuoHA4Jm6KunbsotaahvVikZs1JyTW6iJvbn"
+    ]
+  },
+  "disclosures": {
+    "audits": 0,
+    "legacy_v1_untouched": true,
+    "rebase_web_deposit_fee_note": "Disclosed 5% web deposit fee (0..500 bps depositor-selected on-chain) vs ToroSOL v2 0% default deposit fee.",
+    "fee_lever_note": "Transfer-fee levers run strictly via deterministic real-time AutoTwap slot ratchet/decay and PR #1508 SlotReferenceFee quadratic repetition ratchet with hard ceiling and zero EOA override.",
+    "primary_dex_target": "Native Token-2022 directly on Orca CLMM, Raydium CPMM (raydium-cp-swap), Meteora DAMM v2 (TransferFeeConfig permissionless; active TransferHook CPI gap noted), and Lean AMM v2. Only Lean Fair Launch raise mints (Quote.lean:25-28,450-453, native=false) are classic-SPL only."
+  },
+  "rollout_gates": [
+    "1. Generate dedicated deploy keypair offline and fund >= estimated_rent_sol + 0.30 SOL buffer/fees.",
+    "2. Update program_id via scripts/set_program_id.py and run reproducible build on Linux x86_64 host.",
+    "3. Confirm build SHA-256 matches across two clean passes.",
+    "4. Deploy buffer + program upgradeable (requires explicit user confirmation).",
+    "5. Run scripts/verify_programdata.py --expect-mutable against live RPC to confirm ProgramData[45:] SHA-256 matches BEFORE freeze.",
+    "6. Burn upgrade authority to None (IRREVERSIBLE; permanently locks rent and disables upgrades/closure).",
+    "7. Re-run scripts/verify_programdata.py --require-immutable to confirm upgrade_authority == None.",
+    "8. Initialize ProtocolConfig and register LST / create wrap vaults with 0% default deposit fee."
+  ]
+}

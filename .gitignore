@@ -1,0 +1,31 @@
+# Build outputs and caches
+target/
+**/target/
+node_modules/
+**/node_modules/
+dist/
+**/dist/
+.wrangler/
+**/.wrangler/
+.lake/
+**/.lake/
+__pycache__/
+**/__pycache__/
+*.pyc
+.DS_Store
+
+# Binary artifacts (published as GitHub Release assets, not committed in git history)
+*.so
+*.tar.gz
+
+# Secrets, keys, and local environment files
+.env
+.env.*
+*keypair*.json
+hooked.json
+id.json
+*.pem
+*.key
+
+# Exclude legacy v1 prod overlay working copy (not part of clean v2 source)
+ui-docs/prod-deploy/

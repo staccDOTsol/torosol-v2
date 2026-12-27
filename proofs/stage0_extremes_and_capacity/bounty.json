@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "env": "lean-4.36.0-kit-0.2.0",
+  "cluster": "mainnet-beta",
+  "program": "54LiNvF98vqGxZvwsMtLiHrioJa779hWidbfWUBYaGNC",
+  "verify": {
+    "repo": "https://github.com/staccDOTsol/toro-protocol",
+    "commit": "5bd3acb94987ab4b80af888efb6fca171bbe2acf"
+  },
+  "campaign": null
+}

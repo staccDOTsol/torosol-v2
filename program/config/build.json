@@ -1,0 +1,40 @@
+{
+  "name": "toro-core-v2",
+  "version": "0.2.0",
+  "upstream_repo": "https://github.com/staccDOTsol/toro-protocol",
+  "upstream_commit": "5bd3acb94987ab4b80af888efb6fca171bbe2acf",
+  "program_id": "54LiNvF98vqGxZvwsMtLiHrioJa779hWidbfWUBYaGNC",
+  "program_id_is_placeholder": false,
+  "program_id_placeholder_derivation": "base58(b\"TOROSOL_V2_PLACEHOLDER_DO_NOT_TX\")",
+  "crate_path": "programs/toro-core-v2",
+  "elf_name": "toro_core_v2.so",
+  "features": [
+    "no-log-ix-name",
+    "vault-wrap"
+  ],
+  "default_features": false,
+  "rust_platform_tools": "v1.57",
+  "rustc_version": "1.95.0-dev (ae660768a 2026-08-17)",
+  "target_triple": "sbpfv3-solana-solana",
+  "alt_target_triple_v3": "sbpfv3-solana-solana",
+  "source_date_epoch": 0,
+  "cargo_flags": [
+    "--locked",
+    "--release",
+    "--lib"
+  ],
+  "remap_path_prefix": {
+    "src": "/src/torosol-v2-program",
+    "cargo": "/cargo"
+  },
+  "max_elf_bytes": 256000,
+  "measured_elf_bytes": 239568,
+  "measured_programdata_bytes": 239613,
+  "measured_rent_lamports": 617755375,
+  "measured_rent_sol": 0.617755375,
+  "e_flags": 3,
+  "zero_pad_bytes": null,
+  "expected_sha256": "9292607c62b39a2fc07fbe75d837bf4b68f1f9a4a799bec519b7ed114de10e2b",
+  "reproducible_passes_verified": 2,
+  "notes": "Measured SHA-256 is for the placeholder program_id build across two clean target directories (Pass 1 == Pass 2). Populate program_id via scripts/set_program_id.py before any real deploy build and rebuild to update expected_sha256. Never deploy the placeholder ID. Verify ProgramData[45:] SHA-256 including trailing zero padding before setting upgrade authority to None."
+}

@@ -1,0 +1,54 @@
+{
+  "program": "54LiNvF98vqGxZvwsMtLiHrioJa779hWidbfWUBYaGNC",
+  "prover": "331nEBz4i3XjyaUHVyHnpw9xBoW7D6P1qMPnUPd76Mth",
+  "results": [
+    {
+      "bundle": "stage0_clmm_and_sanctum",
+      "status": "accepted",
+      "proof_id": "3f93878562ef593e884743a3c02a82795b7fd1fe2a9d8580846f59a87d9671aa",
+      "url": "https://leanclient.app/proofs/3f93878562ef593e884743a3c02a82795b7fd1fe2a9d8580846f59a87d9671aa",
+      "statement_hash": "595bfd3d331ee75f5da338755861e218ad35492f7123998a2b76f34b0e17db07",
+      "preflight_hash": "4691ebb8d5af79fb975e5e8a6396f3e00a788c62648a0618e35528b1676a3d1c",
+      "archive_sha256": "2ac5a4b1ee886f61102a0d346b7256a8c9b389ab985bdfbabc5b2610ebd0e97f",
+      "chain_match": "match",
+      "sanity": {
+        "satisfiable": true,
+        "discriminates": true
+      },
+      "tools": {
+        "leanchecker": "accept",
+        "nanoda": "accept",
+        "compare": "accept",
+        "con_ron": "accepted"
+      },
+      "flags": [
+        "UNMODELLED_SYSCALL:0x13c1b505,0x48504a38,0xaa2607ca,0x7317b434,0xb6fc1a11,0x434371f8"
+      ],
+      "result": "accepted"
+    },
+    {
+      "bundle": "stage0_extremes_and_capacity",
+      "status": "accepted",
+      "proof_id": "005a4ed07cb8b80aab5160b96b72789a4a9622e10124cc060f3b88a7f0ab8f21",
+      "url": "https://leanclient.app/proofs/005a4ed07cb8b80aab5160b96b72789a4a9622e10124cc060f3b88a7f0ab8f21",
+      "statement_hash": "a74168780de01a8b6f3d61f9ee6857c3c686ecede8028d3f939a8305d104e215",
+      "preflight_hash": "b1a28085cec52f2d252689f8a21a5578056fb44b357bd8232399c791f75672a3",
+      "archive_sha256": "aa502703f41dca440addb392160ec1dc96faaf582346a056634c03b2c53f4655",
+      "chain_match": "match",
+      "sanity": {
+        "satisfiable": true,
+        "discriminates": true
+      },
+      "tools": {
+        "leanchecker": "accept",
+        "nanoda": "accept",
+        "compare": "accept",
+        "con_ron": "accepted"
+      },
+      "flags": [
+        "UNMODELLED_SYSCALL:0x13c1b505,0x48504a38,0xaa2607ca,0x7317b434,0xb6fc1a11,0x434371f8"
+      ],
+      "result": "accepted"
+    }
+  ]
+}

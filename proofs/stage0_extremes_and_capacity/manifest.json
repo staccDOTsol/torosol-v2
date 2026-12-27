@@ -1,0 +1,72 @@
+{
+  "schema": "torosol-v2-leanclient-bundle-manifest/v1",
+  "note": "Local metadata only. Excluded from statement.tar.gz because leanclient.app accepts only Bounty*.lean, program.so, README.md, bounty.json.",
+  "bundle": "stage0_extremes_and_capacity",
+  "stage": "0",
+  "title": "ToroSOL v2 Arithmetic, Orca Dynamic-Fee, Sovereign-State, Mint-Capacity Extremes, and Inductive Traces",
+  "proof_kind": "model_proof_only",
+  "cost_sol": 0,
+  "signatures_required": 2,
+  "env": "lean-4.36.0-kit-0.2.0",
+  "env_hash": "2b3627611d0984189b16cce3d4f8d73b5dab4292b07a54ca729686cb32330c85",
+  "checker_key": "9k2DGopvP37JuN5BEhZgzR6j19QH2xPW8ENJi1LPLiRC",
+  "receipt_key": "7AQD1iiPw8JeoWAkqhmDWcbfoSUHcHKuqByfYVVjw1pu",
+  "lean_version": "Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+  "bounty_json": {
+    "version": 1,
+    "env": "lean-4.36.0-kit-0.2.0",
+    "cluster": "mainnet-beta",
+    "program": "54LiNvF98vqGxZvwsMtLiHrioJa779hWidbfWUBYaGNC",
+    "verify": {
+      "repo": "https://github.com/staccDOTsol/toro-protocol",
+      "commit": "5bd3acb94987ab4b80af888efb6fca171bbe2acf"
+    },
+    "campaign": null
+  },
+  "theorem_counts": {
+    "unique_total": 24,
+    "domain_in_target": 24,
+    "helper_lemmas": 0
+  },
+  "source_note": "ToroSOL v2 boundary & recursive trace specs (#760/#761/#763/#767): u64/u128 max, 0..60_000 Orca fee_rate, 0..2_500 protocol rate, mint_capacity=0/1/u64::MAX, arbitrary-length call traces",
+  "statement_files": [
+    "Bounty.lean",
+    "Bounty/Model.lean",
+    "Bounty/Sanity.lean",
+    "README.md",
+    "bounty.json",
+    "program.so"
+  ],
+  "solution_files": [
+    "Solution.lean",
+    "Solution/ExtremesAndCapacity.lean"
+  ],
+  "statement_hash": "a74168780de01a8b6f3d61f9ee6857c3c686ecede8028d3f939a8305d104e215",
+  "statement_manifest_sha256_lines": "76f61d7682f342005b25912284de9f9b14ea1d026c73c4a328d3d116e564676e  Bounty.lean\nd2d46609109467ec47af88636ce880b38d40c9be745ff7eb592ae6404d203785  Bounty/Model.lean\ndb96e33971d206c3f51406e8a4e8002e692b30cc22fe3b358ff8f85e565fd024  Bounty/Sanity.lean\n67132bfdb42b8e38c7d7b51151e1fd4377e0a6e0adf4b710fd78769dd02dadb4  README.md\n6c1ebccf96e7a29583b42650c97293aa220b4420e6d5184f38e4cc1eec2407a0  bounty.json\n9292607c62b39a2fc07fbe75d837bf4b68f1f9a4a799bec519b7ed114de10e2b  program.so\n",
+  "statement_archive_sha256": "ab1f13f64aa4e225deb3ff6d7c5f73a7f8ae9820e3c6e6e02030ff9695bc92f2",
+  "statement_archive_bytes": 64707,
+  "statement_unpacked_bytes": 253057,
+  "solution_archive_sha256": "aa502703f41dca440addb392160ec1dc96faaf582346a056634c03b2c53f4655",
+  "solution_archive_bytes": 3508,
+  "solution_unpacked_bytes": 13998,
+  "sign_message_1_utf8": "Lean Proof Market (mainnet-beta)\nI am uploading this statement package for the checker's preflight.\nstatement: a74168780de01a8b6f3d61f9ee6857c3c686ecede8028d3f939a8305d104e215\n",
+  "sign_message_2_utf8_template": "Lean Proofs (mainnet-beta)\nPublish this proof for free. No transaction or reward.\nprogram: 54LiNvF98vqGxZvwsMtLiHrioJa779hWidbfWUBYaGNC\nstatement: a74168780de01a8b6f3d61f9ee6857c3c686ecede8028d3f939a8305d104e215\narchive: aa502703f41dca440addb392160ec1dc96faaf582346a056634c03b2c53f4655\n",
+  "proof_id_formula": "sha256(sign_message_2_utf8 + prover_base58)",
+  "replay_status": "ok",
+  "warning_as_error": true,
+  "forbidden_hits": 0,
+  "axioms": {
+    "Solution.target": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bounty.Sanity.satisfiable": [],
+    "Bounty.Sanity.discriminates": []
+  },
+  "print_axioms_output": "'Solution.target' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Bounty.Sanity.satisfiable' does not depend on any axioms\n'Bounty.Sanity.discriminates' does not depend on any axioms",
+  "omissions": [
+    "Model proof only: does not prove Rust source or sBPF bytecode equivalence.",
+    "Does not model BPF stack/compute limits or external Orca/T22 CPI runtime behavior."
+  ]
+}

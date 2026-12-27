@@ -1,0 +1,82 @@
+{
+  "schema": "torosol-v2-leanclient-bundle-manifest/v1",
+  "note": "Local metadata only. Excluded from statement.tar.gz because leanclient.app accepts only Bounty*.lean, program.so, README.md, bounty.json.",
+  "bundle": "stage1_cascades_model",
+  "stage": "1",
+  "title": "Multifamily Complete-Graph Cascade Model (cascades.md, Std-Only Core)",
+  "proof_kind": "model_proof_only",
+  "cost_sol": 0,
+  "signatures_required": 2,
+  "env": "lean-4.36.0-kit-0.2.0",
+  "env_hash": "2b3627611d0984189b16cce3d4f8d73b5dab4292b07a54ca729686cb32330c85",
+  "checker_key": "9k2DGopvP37JuN5BEhZgzR6j19QH2xPW8ENJi1LPLiRC",
+  "receipt_key": "7AQD1iiPw8JeoWAkqhmDWcbfoSUHcHKuqByfYVVjw1pu",
+  "lean_version": "Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+  "bounty_json": {
+    "version": 1,
+    "env": "lean-4.36.0-kit-0.2.0",
+    "cluster": "mainnet-beta",
+    "program": "54LiNvF98vqGxZvwsMtLiHrioJa779hWidbfWUBYaGNC",
+    "verify": {
+      "repo": "https://github.com/staccDOTsol/cascades-lean",
+      "commit": "ebba30b6e5ec77f21c644300b7c82fd93f6a0992"
+    },
+    "campaign": null
+  },
+  "theorem_counts": {
+    "unique_total": 25,
+    "domain_in_target": 25,
+    "helper_lemmas": 0
+  },
+  "source_note": "cascades.md gist 6979b7e4 + staccDOTsol/cascades-lean ebba30b6 (Mathlib companion)",
+  "statement_files": [
+    "Bounty.lean",
+    "Bounty/Model.lean",
+    "Bounty/Sanity.lean",
+    "README.md",
+    "bounty.json",
+    "program.so"
+  ],
+  "solution_files": [
+    "Solution.lean",
+    "Solution/CascadesModel.lean"
+  ],
+  "statement_hash": "aae2a0e7266b26d42d2307e94b792f54eba42db4ca4b8139f441bddac3fa156e",
+  "statement_manifest_sha256_lines": "fd75d0634e798977f6de36c77effeb4b2eda3a3e1de7f9f9ce385a371b5cd95c  Bounty.lean\n0648f982d8205bded7a7ae6016281025469e30917997ffb29f794eabfdc655be  Bounty/Model.lean\nbfbb5cf496c13335e26f27d9933720e23fc644a07acf519314781153b80d7573  Bounty/Sanity.lean\nc04cc33b964f300bb30ca3e7b9fc432c24d1ec127814098a5312ea35baf28d25  README.md\nb57787aae0a667c69e2bd897bf753b8834d1ba9a0cc85436527b8cea2bfd5b4e  bounty.json\n9292607c62b39a2fc07fbe75d837bf4b68f1f9a4a799bec519b7ed114de10e2b  program.so\n",
+  "statement_archive_sha256": "353c695f12f0b5bbfb85c007913f1cfa7a279136929f63a65908d2f7e652021d",
+  "statement_archive_bytes": 65758,
+  "statement_unpacked_bytes": 256269,
+  "solution_archive_sha256": "e45b48070d78e6fd4e432507be4f9a8abe9859612fdc4dbb43f09bd90aa35810",
+  "solution_archive_bytes": 7477,
+  "solution_unpacked_bytes": 36499,
+  "sign_message_1_utf8": "Lean Proof Market (mainnet-beta)\nI am uploading this statement package for the checker's preflight.\nstatement: aae2a0e7266b26d42d2307e94b792f54eba42db4ca4b8139f441bddac3fa156e\n",
+  "sign_message_2_utf8_template": "Lean Proofs (mainnet-beta)\nPublish this proof for free. No transaction or reward.\nprogram: 54LiNvF98vqGxZvwsMtLiHrioJa779hWidbfWUBYaGNC\nstatement: aae2a0e7266b26d42d2307e94b792f54eba42db4ca4b8139f441bddac3fa156e\narchive: e45b48070d78e6fd4e432507be4f9a8abe9859612fdc4dbb43f09bd90aa35810\n",
+  "proof_id_formula": "sha256(sign_message_2_utf8 + prover_base58)",
+  "replay_status": "ok",
+  "warning_as_error": true,
+  "forbidden_hits": 0,
+  "axioms": {
+    "Solution.target": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bounty.Sanity.satisfiable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bounty.Sanity.discriminates": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "print_axioms_output": "'Solution.target' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Bounty.Sanity.satisfiable' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Bounty.Sanity.discriminates' depends on axioms: [propext, Classical.choice, Quot.sound]",
+  "omissions": [
+    "Model proof only: does not prove Rust/sBPF bytecode equivalence or global arb optimality.",
+    "Gross burn yield is NOT consolidated net profit (backing, external drift, LVR, gas, and return cycle must enter net ledger).",
+    "First-order B = B1 + O(f^2) is asymptotic, not a numeric error guarantee at f = 1e-6.",
+    "Real-analysis Filter.Tendsto, HasSum, Real.sqrt, and IsBigO proofs stay in external Mathlib repo cascades-lean (ebba30b6)."
+  ]
+}

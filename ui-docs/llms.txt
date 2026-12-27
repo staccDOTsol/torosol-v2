@@ -1,0 +1,48 @@
+# toroSOL v2
+
+> Non-custodial Solana Token-2022 LST staging design. 0% deposit fee, immutable PDA fee authorities, hard ceiling on deterministic slot-time ratchet/decay levers, audits: 0, Lean Client proofs staged/pending.
+
+## Status
+- Stage: Stage 0 mainnet deployed and frozen immutable (`54LiNvF98vqGxZvwsMtLiHrioJa779hWidbfWUBYaGNC`, slot `486484904`, `239,568 B` `sbpfv3`)
+- ELF SHA-256: `9292607c62b39a2fc07fbe75d837bf4b68f1f9a4a799bec519b7ed114de10e2b`
+- ProtocolConfig PDA: `uoojwu895TJZG9TM66ZULtMHzhGuQ5ni1HziRHZtQgb`
+- Orca Config: `5gBdTqeTTZQ6TfjZPbugptaJay5sWgy5d6ywNs8da775` -> `v2-orca-auth` PDA `FaG3kgmDuFLGdkXbyckjRsPkiyGfxu93y2GCq8BqrbGH`
+- Upgrade Authority: None (immutable; freeze sig `Ue2j6jpU8Kgjtbyan2t4m4AVsVLzSZbSWB1wwA2Esgqf3jBQy7iWYLLR735jpkW8XMuZSnqkWUKv82aPXNA1efE`)
+- Audits: 0
+- Lean Client: `https://leanclient.app/p/54LiNvF98vqGxZvwsMtLiHrioJa779hWidbfWUBYaGNC/mainnet-beta` (`frozen=frozen, chain_match=match`, first accepted proof `3f93878562ef593e884743a3c02a82795b7fd1fe2a9d8580846f59a87d9671aa`; 6 bundles, 163 unique model theorems)
+- Active Mint/Redeem pool: v1 `Gmd2K22W...` / `3X1zrKG6...` live while v2 `54LiNv...` pools seed (`0%` v2 deposit fee)
+
+## Key Comparisons & Honesty
+- ToroSOL v2 deposit fee: 0% (direct StakePool / vault).
+- reBase web deposit fee: disclosed 5% web deposit fee (0..500 bps depositor-selected on-chain).
+- Legacy v1 (`Gmd2K22WVRjhMH7eFfAWNa2y782zKSgHcgd8Gd457Mzt` / StakePool `3X1zrKG6mkWPrbKNuBckNEwUKeQkEB3FEcbSAUdzzAfp`): live read-only preview; EOA `331n` holds v1 fee auth (historical v1 operator toll share 85.5%).
+- Legacy monolith `62sN5ruWpmEssLxmfwgvEPpsE9oAcUAhJgtWeDdNahHP`: live and untouched.
+- Orca dynamic fee (`AdaptiveFeeTier`): 0 to 600 bps (`0` to `60_000` / `1e6`), protocol fee 0 to 25% (`0` to `2_500` / `1e4`), collected via `CollectProtocolFeesV2` PDA into immutable burn/POL split.
+- T22 ratchet/decay levers: v2 T22 hard cap 1000 bps, slot-ref cap up to 5000 bps (`MostAggro`).
+- Closed warning: `toroWtvp7DNVwSBp3RiYf3g8yydrmRUgmmvfHkwBbqG` permanently closed 2026-12-07 (do not route).
+
+## Venue Compatibility
+- Direct Token-2022 `TransferFeeConfig` permissionless: Orca CLMM, Raydium CPMM, Meteora DAMM v2 (TransferHook CPI gap), Lean AMM v2
+- Classic SPL only: Lean Fair Launch raise mints for CPMM/DAMM/DLMM (`Quote.lean` `native=false`, disclosed 5% raise fee)
+
+## Multifamily Cascade Model (`cascades.md`)
+- Complete graph: P = Mm(Mm-1)/2, V = (5m^2-4)*kappa*L*S_M, T = 4n(n+1)*kappa*L*S_M, B = f*T + O(f^2)
+- Fixed mean pairwise shock: Y_M rises toward 4f*kappa*n*mu/(n+1)
+- Fixed outer price spread: Y_M falls (1.600 down to 0.965 for M=2..16, n=2)
+- Literal-addition gate: G(v) > S_M*(2mM+m-1)/(M*(mM-1))
+- Unequal sizes: P = N(N-1)/2, T = D * sum((4*m_a*m_b - 2*m_a - 2*m_b)*|u_a-u_b|)
+- Net-ledger caveat: Gross burn yield is not consolidated net profit.
+
+## Side-Pool / Rig Defense (`Kingmakers.md`, gist `d188f1d24a0265c2ed533347cbcae47a`)
+- Read-only telemetry only: distinguishes organic LP vs recurring high-fee side-pool LP (`>=50%`, `79 to 99%` fee tiers) with explicit attribution.
+- Empirical context: recurring high-fee side-pool LP doubled graduation odds (`5.6%` to `12.0%` across `181,768` launches), with unbounded retail loss on graduated charts.
+- Zero wash/rigging/dump automation. Native Token-2022 remains primary on Orca CLMM and Lean AMM v2.
+
+## DefiLlama TVL Methodology
+- Native SOL in Sanctum StakePool custody minus rent floor (plus optional v2 vaults ex-rent).
+- Strictly excludes rent, managerFeeAccount/treasury, operator EOA, program rent, and external DEX LP.
+
+## Links
+- Disclosures: /DISCLOSURES.md
+- Status JSON (staging Worker): /v1/status
+- TVL JSON (staging Worker): /v1/defillama-tvl

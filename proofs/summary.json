@@ -1,0 +1,150 @@
+{
+  "lean_version": "Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+  "free_gib": 114.01,
+  "env": "lean-4.36.0-kit-0.2.0",
+  "env_hash": "2b3627611d0984189b16cce3d4f8d73b5dab4292b07a54ca729686cb32330c85",
+  "bundles_count": 6,
+  "total_unique_theorems": 163,
+  "stage0_unique_theorems": 138,
+  "stage1_unique_theorems": 25,
+  "bundles": [
+    {
+      "bundle": "stage0_clmm_and_sanctum",
+      "stage": "0",
+      "unique_theorems": 24,
+      "domain_in_target": 24,
+      "helper_lemmas": 0,
+      "statement_hash": "595bfd3d331ee75f5da338755861e218ad35492f7123998a2b76f34b0e17db07",
+      "statement_archive_sha256": "e50e1386f7e4c3d57a7f14366212e0dff5bbf1f7ff2f60efbfd48aa5e4ca6f98",
+      "solution_archive_sha256": "2ac5a4b1ee886f61102a0d346b7256a8c9b389ab985bdfbabc5b2610ebd0e97f",
+      "axioms": {
+        "Solution.target": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Bounty.Sanity.satisfiable": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Bounty.Sanity.discriminates": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    },
+    {
+      "bundle": "stage0_extremes_and_capacity",
+      "stage": "0",
+      "unique_theorems": 24,
+      "domain_in_target": 24,
+      "helper_lemmas": 0,
+      "statement_hash": "a74168780de01a8b6f3d61f9ee6857c3c686ecede8028d3f939a8305d104e215",
+      "statement_archive_sha256": "ab1f13f64aa4e225deb3ff6d7c5f73a7f8ae9820e3c6e6e02030ff9695bc92f2",
+      "solution_archive_sha256": "aa502703f41dca440addb392160ec1dc96faaf582346a056634c03b2c53f4655",
+      "axioms": {
+        "Solution.target": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Bounty.Sanity.satisfiable": [],
+        "Bounty.Sanity.discriminates": []
+      }
+    },
+    {
+      "bundle": "stage0_fee_math_and_nav",
+      "stage": "0",
+      "unique_theorems": 48,
+      "domain_in_target": 31,
+      "helper_lemmas": 17,
+      "statement_hash": "fcfd172ad8abb790e480c5a63b641d846790fd7b44079a040be3629d3b639100",
+      "statement_archive_sha256": "e0ca0c0518ff65afb3b5c697b0b4e027e797ef2597d37cdf0393ad750f0f281a",
+      "solution_archive_sha256": "d8c07eaba998cae7f22552fa504259d128e66d34fb9a2c10a613723f8de2ad34",
+      "axioms": {
+        "Solution.target": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Bounty.Sanity.satisfiable": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Bounty.Sanity.discriminates": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    },
+    {
+      "bundle": "stage0_keeper_inventory",
+      "stage": "0",
+      "unique_theorems": 22,
+      "domain_in_target": 22,
+      "helper_lemmas": 0,
+      "statement_hash": "01c9e81c744921cfcc0447511c671072494b1c5801f25134158025ef1a9f5b6d",
+      "statement_archive_sha256": "0bfb0a9ed1231f6895e048d92a2b2ad3fd995de6ea37d71b3f59b75558830bfe",
+      "solution_archive_sha256": "cc4698c6230c451df04a7f253a25a320eda6727053139dfa78abe5203d320347",
+      "axioms": {
+        "Solution.target": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Bounty.Sanity.satisfiable": [],
+        "Bounty.Sanity.discriminates": []
+      }
+    },
+    {
+      "bundle": "stage0_slot_ref_and_fee_levers",
+      "stage": "0",
+      "unique_theorems": 20,
+      "domain_in_target": 20,
+      "helper_lemmas": 0,
+      "statement_hash": "698e61a47e397ca8d19efb6fa231f029d6aa7dd8cd6bc0c917811a25072e66fd",
+      "statement_archive_sha256": "4f08fe0264f637a0c4302ac94844e02edaa27313508f322021bc04ad6c479749",
+      "solution_archive_sha256": "97cc83abb9abdab989d710c2b994a6e577d6857cc814642acc4b0257bab99f14",
+      "axioms": {
+        "Solution.target": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Bounty.Sanity.satisfiable": [],
+        "Bounty.Sanity.discriminates": []
+      }
+    },
+    {
+      "bundle": "stage1_cascades_model",
+      "stage": "1",
+      "unique_theorems": 25,
+      "domain_in_target": 25,
+      "helper_lemmas": 0,
+      "statement_hash": "aae2a0e7266b26d42d2307e94b792f54eba42db4ca4b8139f441bddac3fa156e",
+      "statement_archive_sha256": "353c695f12f0b5bbfb85c007913f1cfa7a279136929f63a65908d2f7e652021d",
+      "solution_archive_sha256": "e45b48070d78e6fd4e432507be4f9a8abe9859612fdc4dbb43f09bd90aa35810",
+      "axioms": {
+        "Solution.target": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Bounty.Sanity.satisfiable": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Bounty.Sanity.discriminates": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    }
+  ]
+}

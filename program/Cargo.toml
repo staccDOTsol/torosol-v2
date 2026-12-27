@@ -1,0 +1,36 @@
+[workspace]
+members = [
+    "crates/toro-common",
+    "programs/toro-core-v2",
+]
+resolver = "2"
+
+[workspace.package]
+version = "0.2.0"
+edition = "2021"
+license = "Apache-2.0"
+
+[workspace.dependencies]
+# Anchor v2 (Pinocchio-backed, published on crates.io from otter-sec/anchor branch `2.0`)
+anchor-lang = { version = "=2.0.0-rc.4", default-features = false, features = ["alloc", "guardrails"] }
+
+# Pinocchio runtime stack pinned to match anchor-lang 2.0.0-rc.4
+pinocchio = { version = "0.11", default-features = false, features = ["copy", "account-resize"] }
+bytemuck = { version = "1", features = ["derive"] }
+solana-program-error = "3.0.1"
+
+# Shared crate
+toro-common = { path = "crates/toro-common" }
+
+[profile.release]
+overflow-checks = true
+lto = "fat"
+codegen-units = 1
+opt-level = "z"
+strip = "symbols"
+panic = "abort"
+
+[profile.release.build-override]
+opt-level = 3
+incremental = false
+codegen-units = 1

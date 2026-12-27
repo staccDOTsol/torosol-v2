@@ -1,0 +1,73 @@
+{
+  "schema": "torosol-v2-leanclient-bundle-manifest/v1",
+  "note": "Local metadata only. Excluded from statement.tar.gz because leanclient.app accepts only Bounty*.lean, program.so, README.md, bounty.json.",
+  "bundle": "stage0_slot_ref_and_fee_levers",
+  "stage": "0",
+  "title": "ToroSOL v2 SlotReferenceFee Ratchet/Decay, Fee-Lever Ceilings, and Orca PDA Config",
+  "proof_kind": "model_proof_only",
+  "cost_sol": 0,
+  "signatures_required": 2,
+  "env": "lean-4.36.0-kit-0.2.0",
+  "env_hash": "2b3627611d0984189b16cce3d4f8d73b5dab4292b07a54ca729686cb32330c85",
+  "checker_key": "9k2DGopvP37JuN5BEhZgzR6j19QH2xPW8ENJi1LPLiRC",
+  "receipt_key": "7AQD1iiPw8JeoWAkqhmDWcbfoSUHcHKuqByfYVVjw1pu",
+  "lean_version": "Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+  "bounty_json": {
+    "version": 1,
+    "env": "lean-4.36.0-kit-0.2.0",
+    "cluster": "mainnet-beta",
+    "program": "54LiNvF98vqGxZvwsMtLiHrioJa779hWidbfWUBYaGNC",
+    "verify": {
+      "repo": "https://github.com/staccDOTsol/toro-protocol",
+      "commit": "5bd3acb94987ab4b80af888efb6fca171bbe2acf"
+    },
+    "campaign": null
+  },
+  "theorem_counts": {
+    "unique_total": 20,
+    "domain_in_target": 20,
+    "helper_lemmas": 0
+  },
+  "source_note": "staccDOTsol/toro-protocol 5bd3acb9 crates/toro-common/src/{slot_reference_fee,fee_lever}.rs + Orca config PDA bounds",
+  "statement_files": [
+    "Bounty.lean",
+    "Bounty/Model.lean",
+    "Bounty/Sanity.lean",
+    "README.md",
+    "bounty.json",
+    "program.so"
+  ],
+  "solution_files": [
+    "Solution.lean",
+    "Solution/SlotRefAndLevers.lean"
+  ],
+  "statement_hash": "698e61a47e397ca8d19efb6fa231f029d6aa7dd8cd6bc0c917811a25072e66fd",
+  "statement_manifest_sha256_lines": "39581b4d2b7f16e89f277c308ee66a5ead3d1d9438a3684e5e27fb8415547355  Bounty.lean\n803a88a1899efd7d326f612956ae732bcc9d82561055a523b0fc131969d7da12  Bounty/Model.lean\n032fa9daf7a3fb3f8b7d59802c4d26207123c7ee2489a6d8e9f421bd1e433211  Bounty/Sanity.lean\n0c17a2392bc124d9f323a663c93870c09318d14db96555a6c1a693a7afcfc915  README.md\n6c1ebccf96e7a29583b42650c97293aa220b4420e6d5184f38e4cc1eec2407a0  bounty.json\n9292607c62b39a2fc07fbe75d837bf4b68f1f9a4a799bec519b7ed114de10e2b  program.so\n",
+  "statement_archive_sha256": "4f08fe0264f637a0c4302ac94844e02edaa27313508f322021bc04ad6c479749",
+  "statement_archive_bytes": 65613,
+  "statement_unpacked_bytes": 256265,
+  "solution_archive_sha256": "97cc83abb9abdab989d710c2b994a6e577d6857cc814642acc4b0257bab99f14",
+  "solution_archive_bytes": 4039,
+  "solution_unpacked_bytes": 18798,
+  "sign_message_1_utf8": "Lean Proof Market (mainnet-beta)\nI am uploading this statement package for the checker's preflight.\nstatement: 698e61a47e397ca8d19efb6fa231f029d6aa7dd8cd6bc0c917811a25072e66fd\n",
+  "sign_message_2_utf8_template": "Lean Proofs (mainnet-beta)\nPublish this proof for free. No transaction or reward.\nprogram: 54LiNvF98vqGxZvwsMtLiHrioJa779hWidbfWUBYaGNC\nstatement: 698e61a47e397ca8d19efb6fa231f029d6aa7dd8cd6bc0c917811a25072e66fd\narchive: 97cc83abb9abdab989d710c2b994a6e577d6857cc814642acc4b0257bab99f14\n",
+  "proof_id_formula": "sha256(sign_message_2_utf8 + prover_base58)",
+  "replay_status": "ok",
+  "warning_as_error": true,
+  "forbidden_hits": 0,
+  "axioms": {
+    "Solution.target": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bounty.Sanity.satisfiable": [],
+    "Bounty.Sanity.discriminates": []
+  },
+  "print_axioms_output": "'Solution.target' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Bounty.Sanity.satisfiable' does not depend on any axioms\n'Bounty.Sanity.discriminates' does not depend on any axioms",
+  "omissions": [
+    "Model proof only: does not prove Rust source or sBPF bytecode equivalence.",
+    "Does not model Solana PDA signer derivation or TwapRingBuffer cumulative timestamp wrap-around.",
+    "Does not model external Token-2022 or Orca Whirlpool program invocation."
+  ]
+}

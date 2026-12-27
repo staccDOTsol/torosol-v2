@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "env": "lean-4.36.0-kit-0.2.0",
+  "cluster": "mainnet-beta",
+  "program": "54LiNvF98vqGxZvwsMtLiHrioJa779hWidbfWUBYaGNC",
+  "verify": {
+    "repo": "https://github.com/staccDOTsol/cascades-lean",
+    "commit": "ebba30b6e5ec77f21c644300b7c82fd93f6a0992"
+  },
+  "campaign": null
+}

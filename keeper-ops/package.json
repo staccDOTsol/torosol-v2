@@ -1,0 +1,16 @@
+{
+  "name": "torosol-v2-keeper-ops",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Permissionless dry-run-default keeper, receipt indexer, and Stage 2 longtail gate CLI for ToroSOL v2",
+  "scripts": {
+    "keeper": "bun run keeper.ts",
+    "keeper:node": "node keeper.ts",
+    "receipts": "bun run receipts.ts",
+    "gate": "bun run longtail_gate.ts",
+    "test": "bun test",
+    "test:node": "node --test keeper.test.ts longtail_gate.test.ts",
+    "typecheck": "tsc --noEmit"
+  }
+}

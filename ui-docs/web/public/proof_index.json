@@ -1,0 +1,214 @@
+{
+  "leanVersion": "Lean 4.36.0 (commit 611c117bfaf7)",
+  "env": "lean-4.36.0-kit-0.2.0",
+  "totalUniqueTheorems": 163,
+  "domainTheoremsInTarget": 146,
+  "helperLemmas": 17,
+  "scopeNote": "Mathematical model proofs only (Std only, zero Mathlib, zero sorry/custom axioms). Zero sBPF bytecode-equivalence claims. All bundles staged/pending 2 off-chain signatures (0 SOL) after program freeze.",
+  "layers": [
+    {
+      "layer": 0,
+      "title": "Exact Arithmetic & Extremes",
+      "shortLabel": "L0 Math",
+      "dependsOn": "Lean Std only (no Mathlib)",
+      "guarantee": "Exact Nat/Rat algebra, multiplicative break-even bounds, and extremes at 0, 1, u64::MAX, u128::MAX, 1000 bps, and 10000 bps.",
+      "status": "staged/pending",
+      "bundles": ["proofs/stage0_fee_math_and_nav", "proofs/stage0_extremes_and_capacity"],
+      "omission": "Mathematical model only; excludes sBPF register/CU limits and IEEE float rounding.",
+      "rows": [
+        {
+          "theorem": "rat_natCast_lt .. rat_lt_of_pow4_lt_pow4 (17)",
+          "summary": "Self-contained rational casting, division, square, and 4th-power order lemmas.",
+          "bundle": "proofs/stage0_fee_math_and_nav",
+          "omission": "Idealized exact Rat."
+        },
+        {
+          "theorem": "denom_pos .. be2Mult_eq_one_add_be2Bps (7)",
+          "summary": "Exact single-leg and double-leg multiplicative T22 break-even multiplier algebra.",
+          "bundle": "proofs/stage0_fee_math_and_nav",
+          "omission": "Excludes lamport rounding."
+        },
+        {
+          "theorem": "be1Bps_gt_linear .. be2Bps_superadditive (6)",
+          "summary": "Linear triggers undershoot multiplicative break-even; patched formula clears it.",
+          "bundle": "proofs/stage0_fee_math_and_nav",
+          "omission": "Model formula only."
+        },
+        {
+          "theorem": "launch_muleta_maxWithFee_solvency_general",
+          "summary": "Ceiling-fee maxIn minus fee >= amt prevents T22 shortfalls for all t22 < 10_000.",
+          "bundle": "proofs/stage0_fee_math_and_nav",
+          "omission": "Unbounded Nat arithmetic."
+        },
+        {
+          "theorem": "t22_zero_and_one_extremes, t22_u64_u128_max_extremes",
+          "summary": "Exact fee calculations at 0, 1, u64::MAX, u128::MAX, 1000 bps, and 10_000 bps.",
+          "bundle": "proofs/stage0_extremes_and_capacity",
+          "omission": "No sBPF u128 ABI model."
+        },
+        {
+          "theorem": "t22_fee_le_amount, t22_hard_ceiling_10pct_bound",
+          "summary": "Fee never exceeds amount; at <= 1000 bps satisfies 10 * fee <= amt + 9.",
+          "bundle": "proofs/stage0_extremes_and_capacity",
+          "omission": "Model only."
+        }
+      ]
+    },
+    {
+      "layer": 1,
+      "title": "Slot Ratchet & Orca Fee Knobs",
+      "shortLabel": "L1 Fees",
+      "dependsOn": "L0 Math",
+      "guarantee": "Deterministic SlotReferenceFee ramp/decay, epoch switches, and Orca dynamic ranges 0..60_000 (600 bps) and 0..2_500 (25%) stay inside hard caps.",
+      "status": "staged/pending",
+      "bundles": ["proofs/stage0_slot_ref_and_fee_levers", "proofs/stage0_extremes_and_capacity", "proofs/stage0_fee_math_and_nav"],
+      "omission": "Does not model external Orca admin feature flags or SetAdaptiveFeeConstants unix clock drift.",
+      "rows": [
+        {
+          "theorem": "slot_decay_resets_to_zero, window_decay_resets_to_zero",
+          "summary": "Advancing to a new slot or slow window resets ordinals to 1 and fees to 0 bps.",
+          "bundle": "proofs/stage0_slot_ref_and_fee_levers",
+          "omission": "No live RPC clock."
+        },
+        {
+          "theorem": "dust_never_griefs_global_or_dest, quieter_side_bounds_fee",
+          "summary": "Dust cannot bump global/victim counters; quieter side min(src, dst) sets rate.",
+          "bundle": "proofs/stage0_slot_ref_and_fee_levers",
+          "omission": "No account borrow runtime."
+        },
+        {
+          "theorem": "all_presets_valid_and_bounded, most_aggro_third_ref_witness",
+          "summary": "Chill/Balanced/MostAggro valid; 3rd same-slot hit ratchets to 135 bps.",
+          "bundle": "proofs/stage0_slot_ref_and_fee_levers",
+          "omission": "Preset constants only."
+        },
+        {
+          "theorem": "ceiling_monotonically_nonincreasing, auto_twap_step_bounded, deposit_fee_zero_default",
+          "summary": "Ceiling only tightens; AutoTwap bounded in [min, max]; direct deposit fee = 0.",
+          "bundle": "proofs/stage0_slot_ref_and_fee_levers",
+          "omission": "No TWAP timestamp wrap-around."
+        },
+        {
+          "theorem": "orca_fee_rate_extremes, orca_proto_rate_extremes, epoch_boundary_switch",
+          "summary": "Orca dynamic knobs bounded 0..60_000 / 0..2_500; exact older/newer epoch switch.",
+          "bundle": "proofs/stage0_extremes_and_capacity",
+          "omission": "SetAdaptiveFeeConstants resets vol."
+        }
+      ]
+    },
+    {
+      "layer": 2,
+      "title": "Sovereign-State & Capacity Extremes",
+      "shortLabel": "L2 Bounds",
+      "dependsOn": "L0 + L1",
+      "guarantee": "Empty vaults, 1-unit dust, last exit, mint_capacity 0/1/u64::MAX, frozen authority=None, and burn/POL splits stay safe.",
+      "status": "staged/pending",
+      "bundles": ["proofs/stage0_extremes_and_capacity", "proofs/stage0_slot_ref_and_fee_levers", "proofs/stage0_fee_math_and_nav"],
+      "omission": "No CPI-level Solana runtime failure modeling or StakePool stake-account exit queues.",
+      "rows": [
+        {
+          "theorem": "empty_vault_redeem, single_unit_dust_redeem, total_last_exit_redeem, redeem_conservation",
+          "summary": "Empty, dust, and last-exit redemptions conserve reserve and supply exactly.",
+          "bundle": "proofs/stage0_extremes_and_capacity",
+          "omission": "No StakePool stake queue."
+        },
+        {
+          "theorem": "mint_capacity_zero_refuses, mint_capacity_one_boundary, mint_capacity_u64_max_clamped",
+          "summary": "Capacity 0 refuses, 1 allows exactly 1, u64::MAX clamps without overflow.",
+          "bundle": "proofs/stage0_extremes_and_capacity",
+          "omission": "Model only."
+        },
+        {
+          "theorem": "frozen_or_pda_blocks_eoa_override, renounced_zero_eoa_override, orca_config_pda_zero_eoa_override",
+          "summary": "authority=None, solWithdrawAuthority=None, and PDA authorities block all EOA overrides.",
+          "bundle": "proofs/stage0_extremes_and_capacity",
+          "omission": "No BPF PDA signer proof."
+        },
+        {
+          "theorem": "burn_pol_split_extremes, orca_protocol_fee_split_conservation, burn_and_redeem_strictly_increases_nav",
+          "summary": "Zero dust lost across 0/1/u64::MAX splits; floor-division burn+redeem strictly lifts NAV.",
+          "bundle": "proofs/stage0_fee_math_and_nav",
+          "omission": "Requires burn > 0, burn+redeem < S."
+        }
+      ]
+    },
+    {
+      "layer": 3,
+      "title": "Inductive State Reachability",
+      "shortLabel": "L3 Steps",
+      "dependsOn": "L0 + L1 + L2",
+      "guarantee": "Conservation, hard caps, authority locks, and keeper anti-deadlock invariants hold recursively across arbitrary call sequences.",
+      "status": "staged/pending",
+      "bundles": ["proofs/stage0_extremes_and_capacity", "proofs/stage0_clmm_and_sanctum", "proofs/stage0_keeper_inventory"],
+      "omission": "Does not prove external DEX price paths, RPC freshness, or searcher inclusion.",
+      "rows": [
+        {
+          "theorem": "trace_mint_redeem_conservation",
+          "summary": "Induction over any List VaultOp preserves capacity, reserve+paidOut=deposited, and authority locks.",
+          "bundle": "proofs/stage0_extremes_and_capacity",
+          "omission": "Model trace only."
+        },
+        {
+          "theorem": "trace_burn_pol_split_sum, trace_slot_ref_never_exceeds_cap, trace_adaptive_orca_never_exceeds_cap",
+          "summary": "Induction over arbitrary fee/slot/volAcc streams preserves conservation and caps.",
+          "bundle": "proofs/stage0_extremes_and_capacity",
+          "omission": "Model trace only."
+        },
+        {
+          "theorem": "tight_band_liquidity_gain_midpoint, deadzone_headroom_safety, t_lst1_epoch1104_alpha_ge_54_non_decay",
+          "summary": "24 CLMM >2x liquidity, Deadzone 0.255 SOL safety, Sanctum Launch-Muleta, and red-team theorems.",
+          "bundle": "proofs/stage0_clmm_and_sanctum",
+          "omission": "Idealized continuous ticks."
+        },
+        {
+          "theorem": "main_simultaneous_disjointness_theorem, post_replenish_normal_zero_pingpong, post_replenish_emergency_zero_pingpong",
+          "summary": "22 keeper anti-deadlock/zero-ping-pong theorems plus uncoupled walletOnlyRelief counterexample.",
+          "bundle": "proofs/stage0_keeper_inventory",
+          "omission": "No RPC staleness or tx inclusion."
+        }
+      ]
+    },
+    {
+      "layer": 4,
+      "title": "Multifamily Complete-Graph Induction",
+      "shortLabel": "L4 Graph",
+      "dependsOn": "L0..L3",
+      "guarantee": "P, V, T, B, S_M=0 yields zero burn, scale invariance, fixed-mean UP, fixed-spread DOWN, strict G(v) gate, unequal families, and NetLedger.",
+      "status": "staged/pending",
+      "bundles": ["proofs/stage1_cascades_model"],
+      "omission": "First-order O(f^2) model; gross burn yield is not consolidated net profit; feasible schedule only.",
+      "rows": [
+        {
+          "theorem": "poolCount_equal_formula, poolCount_unequal_formula, triangleProfit_eq_opt_iff, partialTradeSum_exact",
+          "summary": "Complete-graph counts, unique triangle maximizer, 2/3 contraction, finite telescoping sum.",
+          "bundle": "proofs/stage1_cascades_model",
+          "omission": "Complete graph assumed funded."
+        },
+        {
+          "theorem": "equal_family_V_T_B, cascade_doubles_direct_taxVol, burn_remainder_sq_bound",
+          "summary": "V, T (2x direct), B_1, and quantitative |f*Tf - f*T0| <= C*f^2 remainder bound.",
+          "bundle": "proofs/stage1_cascades_model",
+          "omission": "O(f^2) not numeric error at 1e-6."
+        },
+        {
+          "theorem": "grossYield_scale_invariant, yieldFixedMu_step_pos, yieldFixedMu_lt_limit_and_gap, realizable_fixed_mean_shock",
+          "summary": "Scale-invariant fixed-mean yield strictly rises toward 4f*kappa*n*mu/(n+1) over bounded width < 3*mu.",
+          "bundle": "proofs/stage1_cascades_model",
+          "omission": "Comparable vectors, not literal append."
+        },
+        {
+          "theorem": "yieldFixedSpread_step_neg, yield_snoc_gt_iff, unequal_family_V_T_exact, tables_section3_and_section4_exact",
+          "summary": "Fixed-spread yield falls; strict G(v) gate; unequal V_ab/T_ab; Section 3/4 tables (< 0.0005).",
+          "bundle": "proofs/stage1_cascades_model",
+          "omission": "Equal range depth D assumed."
+        },
+        {
+          "theorem": "netLedger_honest_bounds, cascades_boundary_extremes",
+          "summary": "Burn-only permanent shock < 0, gas threshold, zero-sum impossibility, S_M=0 => V=T=B=0, G(v)=thr fails.",
+          "bundle": "proofs/stage1_cascades_model",
+          "omission": "No perpetual-motion or net-profit claim. Mathlib companion: cascades-lean ebba30b6."
+        }
+      ]
+    }
+  ]
+}

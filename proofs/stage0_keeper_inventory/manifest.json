@@ -1,0 +1,73 @@
+{
+  "schema": "torosol-v2-leanclient-bundle-manifest/v1",
+  "note": "Local metadata only. Excluded from statement.tar.gz because leanclient.app accepts only Bounty*.lean, program.so, README.md, bounty.json.",
+  "bundle": "stage0_keeper_inventory",
+  "stage": "0",
+  "title": "ToroSOL v2 Keeper Inventory Anti-Deadlock and Zero-Ping-Pong",
+  "proof_kind": "model_proof_only",
+  "cost_sol": 0,
+  "signatures_required": 2,
+  "env": "lean-4.36.0-kit-0.2.0",
+  "env_hash": "2b3627611d0984189b16cce3d4f8d73b5dab4292b07a54ca729686cb32330c85",
+  "checker_key": "9k2DGopvP37JuN5BEhZgzR6j19QH2xPW8ENJi1LPLiRC",
+  "receipt_key": "7AQD1iiPw8JeoWAkqhmDWcbfoSUHcHKuqByfYVVjw1pu",
+  "lean_version": "Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+  "bounty_json": {
+    "version": 1,
+    "env": "lean-4.36.0-kit-0.2.0",
+    "cluster": "mainnet-beta",
+    "program": "54LiNvF98vqGxZvwsMtLiHrioJa779hWidbfWUBYaGNC",
+    "verify": {
+      "repo": "https://github.com/staccDOTsol/torosol",
+      "commit": "5d3427b5b04d4ba6481acc3fb158bb1d4b20c54b"
+    },
+    "campaign": null
+  },
+  "theorem_counts": {
+    "unique_total": 22,
+    "domain_in_target": 22,
+    "helper_lemmas": 0
+  },
+  "source_note": "staccDOTsol/torosol 5d3427b5 formal/ToroFormal/KeeperInventory.lean",
+  "statement_files": [
+    "Bounty.lean",
+    "Bounty/Model.lean",
+    "Bounty/Sanity.lean",
+    "README.md",
+    "bounty.json",
+    "program.so"
+  ],
+  "solution_files": [
+    "Solution.lean",
+    "Solution/KeeperInventory.lean"
+  ],
+  "statement_hash": "01c9e81c744921cfcc0447511c671072494b1c5801f25134158025ef1a9f5b6d",
+  "statement_manifest_sha256_lines": "c90594ed636d11e3e650dab788e1510940f4ee70bd1dbcbd7fa9c55746e4f2d5  Bounty.lean\n8abd8239194c3a9bc128045f67230dd21ba0bcabfaf390960afdd2b3b621b2fc  Bounty/Model.lean\n5aa80344730258963c09df7a9cd0236ad4e0e6b8a9bfcdee74788d185003fed0  Bounty/Sanity.lean\n923044c7fdc3c17ffc08eada354d6b117dac7fdfaddc1b14142227b4617599aa  README.md\n24847909bc81e605ed23916a91b7f15484df3b88c91ea918cac27422e8c3b2c9  bounty.json\n9292607c62b39a2fc07fbe75d837bf4b68f1f9a4a799bec519b7ed114de10e2b  program.so\n",
+  "statement_archive_sha256": "0bfb0a9ed1231f6895e048d92a2b2ad3fd995de6ea37d71b3f59b75558830bfe",
+  "statement_archive_bytes": 64622,
+  "statement_unpacked_bytes": 260388,
+  "solution_archive_sha256": "cc4698c6230c451df04a7f253a25a320eda6727053139dfa78abe5203d320347",
+  "solution_archive_bytes": 3742,
+  "solution_unpacked_bytes": 20074,
+  "sign_message_1_utf8": "Lean Proof Market (mainnet-beta)\nI am uploading this statement package for the checker's preflight.\nstatement: 01c9e81c744921cfcc0447511c671072494b1c5801f25134158025ef1a9f5b6d\n",
+  "sign_message_2_utf8_template": "Lean Proofs (mainnet-beta)\nPublish this proof for free. No transaction or reward.\nprogram: 54LiNvF98vqGxZvwsMtLiHrioJa779hWidbfWUBYaGNC\nstatement: 01c9e81c744921cfcc0447511c671072494b1c5801f25134158025ef1a9f5b6d\narchive: cc4698c6230c451df04a7f253a25a320eda6727053139dfa78abe5203d320347\n",
+  "proof_id_formula": "sha256(sign_message_2_utf8 + prover_base58)",
+  "replay_status": "ok",
+  "warning_as_error": true,
+  "forbidden_hits": 0,
+  "axioms": {
+    "Solution.target": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bounty.Sanity.satisfiable": [],
+    "Bounty.Sanity.discriminates": []
+  },
+  "print_axioms_output": "'Solution.target' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Bounty.Sanity.satisfiable' does not depend on any axioms\n'Bounty.Sanity.discriminates' does not depend on any axioms",
+  "omissions": [
+    "Model proof only: models pure inventory policy over Nat.",
+    "Does not model RPC staleness, tx inclusion, LRU scheduling, or sBPF bytecode.",
+    "Includes explicit uncoupled walletOnlyRelief overlap counterexample."
+  ]
+}
