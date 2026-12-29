@@ -1,3 +1,5 @@
+> **Support independent research (one-time or monthly):** [Sponsor on GitHub Sponsors](https://github.com/sponsors/staccDOTsol)
+
 # ToroSOL v2
 
 Immutable, reproducible, native Token-2022 Solana program (`toro-core-v2`), Lean `4.36.0` `Std` model proofs, single-CTA web interface, and dry-run-default keeper/indexer.
